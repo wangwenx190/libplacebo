@@ -23,6 +23,17 @@
 #include <stdint.h>
 #include <string.h>
 
+#if defined(_MSC_VER) && !defined(__clang__)
+#ifdef __cplusplus
+#define __typeof__ decltype
+#else
+#define __typeof__ typeof
+#endif
+typedef double pl_max_align_t;
+#else
+typedef max_align_t pl_max_align_t;
+#endif
+
 // Unlike standard malloc, `size` may be 0, in which case this returns an empty
 // allocation which can still be used as a parent for other allocations.
 void *pl_alloc(void *parent, size_t size);
@@ -85,7 +96,7 @@ char *pl_strndup0(void *parent, const char *str, size_t size);
 // `priv` at the address of `pub` + sizeof(pub), rounded up to the maximum
 // alignment requirements.
 
-#define PL_ALIGN_MEM(size) PL_ALIGN2(size, alignof(max_align_t))
+#define PL_ALIGN_MEM(size) PL_ALIGN2(size, alignof(pl_max_align_t))
 
 #define PL_PRIV(pub) \
     (void *) ((uintptr_t) (pub) + PL_ALIGN_MEM(sizeof(*(pub))))

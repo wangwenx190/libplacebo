@@ -28,7 +28,7 @@
 #endif
 
 #define FMT(_minor, _name, _dxfmt, _type, num, size, bits, order)  \
-    (struct d3d_format) {                                          \
+    {                                                              \
         .dxfmt = DXGI_FORMAT_##_dxfmt##_##_type,                   \
         .minor = _minor,                                           \
         .fmt = {                                                   \
@@ -53,7 +53,7 @@
         IDX(0, 1, 2, 3))
 
 #define EMUFMT(_name, _dxfmt, _type, in, en, ib, eb)  \
-    (struct d3d_format) {                             \
+    {                                                 \
         .dxfmt = DXGI_FORMAT_##_dxfmt##_##_type,      \
         .minor = 0,                                   \
         .fmt = {                                      \

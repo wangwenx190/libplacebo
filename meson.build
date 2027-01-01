@@ -505,6 +505,11 @@ if get_option('b_sanitize') == 'none'
   endif
 endif
 
+if cc.get_id() == 'msvc'
+  build_opts = []
+  add_project_arguments('/Zc:preprocessor', language: 'cpp')
+  c_opts = ['-D_ISOC99_SOURCE', '-D_ISOC11_SOURCE', '-D_GNU_SOURCE']
+endif
 # OS specific build options
 if host_machine.system() == 'windows'
     build_opts += ['-D_WIN32_WINNT=0x0601',

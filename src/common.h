@@ -46,7 +46,35 @@
 #define PL_PRINTF(fmt, va)
 #endif
 
+#if defined(_MSC_VER) && !defined(__clang__)
+#include <intrin.h>
+#define PL_NOINLINE __declspec(noinline)
+#define PL_UNUSED
+#define PL_PACKED_STRUCT __pragma(pack(push, 1)) struct
+#define PL_PACKED_END __pragma(pack(pop))
+#define __builtin_unreachable() __assume(0)
+#define __builtin_popcount __popcnt
+#define __builtin_popcountl __popcnt
+#define __builtin_popcountll __popcnt64
+
+static inline int __builtin_ffsll(uint64_t mask)
+{
+    unsigned long index;
+    return _BitScanForward64(&index, mask) ? (int) index + 1 : 0;
+}
+#define __builtin_ctz(n) (__builtin_ffsll(n) - 1)
+
+static inline int __builtin_clzll(uint64_t mask)
+{
+    unsigned long index;
+    return _BitScanReverse64(&index, mask) ? 63 - index : 64;
+}
+#else
 #define PL_NOINLINE __attribute__((noinline))
+#define PL_UNUSED __attribute__((__unused__))
+#define PL_PACKED_STRUCT struct __attribute__((__packed__))
+#define PL_PACKED_END
+#endif
 
 #ifndef __has_attribute
 #define __has_attribute(x) 0

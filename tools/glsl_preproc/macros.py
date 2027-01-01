@@ -65,7 +65,7 @@ class Macro(object):
         return FUNCTION_TEMPLATE.render(macro=self, Var=Var)
 
     def render_proto(self):
-        return 'static __attribute__((__unused__)) size_t {}_fn(void *, pl_str *, const uint8_t *);\n'.format(self.name)
+        return 'static PL_UNUSED size_t {}_fn(void *, pl_str *, const uint8_t *);\n'.format(self.name)
 
     # yields output lines
     @staticmethod

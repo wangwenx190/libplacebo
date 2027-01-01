@@ -18,7 +18,7 @@
 #include "formats.h"
 
 #define FMT(_name, num, size, ftype, bits, idx) \
-    (struct pl_fmt_t) {                         \
+    {                                           \
         .name = _name,                          \
         .type = PL_FMT_##ftype,                 \
         .num_components  = num,                 \
@@ -40,7 +40,7 @@
         IDX(0, 1, 2, 3))
 
 #define EMUFMT(_name, in, en, ib, eb, ftype)    \
-    (struct pl_fmt_t) {                         \
+    {                                           \
         .name = _name,                          \
         .type = PL_FMT_##ftype,                 \
         .num_components  = en,                  \
@@ -55,7 +55,7 @@
     }
 
 #define PACKED16FMT(_name, num, b)              \
-    (struct pl_fmt_t) {                         \
+    {                                           \
         .name            = _name,               \
         .type            = PL_FMT_UNORM,        \
         .num_components  = num,                 \
@@ -68,7 +68,7 @@
     }
 
 #define PLANARFMT(_name, planes, size, bits)    \
-    (struct pl_fmt_t) {                         \
+    {                                           \
         .name            = _name,               \
         .type            = PL_FMT_UNORM,        \
         .num_planes      = planes,              \

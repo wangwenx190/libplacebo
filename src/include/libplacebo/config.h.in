@@ -80,7 +80,7 @@
 # define PL_API_END
 #endif
 
-#ifndef __cplusplus
+#if !defined(__cplusplus) && defined(__GNUC__)
 // Disable this warning because libplacebo's params macros override fields
 # pragma GCC diagnostic ignored "-Woverride-init"
 #endif

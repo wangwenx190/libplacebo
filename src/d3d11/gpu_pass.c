@@ -300,7 +300,8 @@ error:;
     return out;
 }
 
-struct __attribute__((packed)) d3d11_cache_header {
+#pragma pack(push, 1)
+struct d3d11_cache_header {
     int32_t num_main_cbvs;
     int32_t num_main_srvs;
     int32_t num_main_samplers;
@@ -313,6 +314,7 @@ struct __attribute__((packed)) d3d11_cache_header {
     uint32_t comp_bc_len;
     uint8_t num_workgroups_used;
 };
+#pragma pack(pop)
 
 static inline uint64_t pass_cache_signature(pl_gpu gpu,
                                             const struct pl_pass_params *params)

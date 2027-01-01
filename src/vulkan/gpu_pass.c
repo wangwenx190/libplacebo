@@ -631,11 +631,6 @@ error:
     return pass;
 }
 
-static const VkPipelineStageFlags2 shaderStages[] = {
-    [PL_PASS_RASTER]  = VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT,
-    [PL_PASS_COMPUTE] = VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
-};
-
 static void vk_update_descriptor(pl_gpu gpu, struct vk_cmd *cmd, pl_pass pass,
                                  struct pl_desc_binding db,
                                  VkDescriptorSet ds, int idx)
@@ -653,7 +648,11 @@ static void vk_update_descriptor(pl_gpu gpu, struct vk_cmd *cmd, pl_pass pass,
         .descriptorType = dsType[desc->type],
     };
 
-    static const VkAccessFlags2 storageAccess[PL_DESC_ACCESS_COUNT] = {
+    const VkPipelineStageFlags2 shaderStages[] = {
+        [PL_PASS_RASTER]  = VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT,
+        [PL_PASS_COMPUTE] = VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+    };
+    const VkAccessFlags2 storageAccess[PL_DESC_ACCESS_COUNT] = {
         [PL_DESC_ACCESS_READONLY]   = VK_ACCESS_2_SHADER_STORAGE_READ_BIT,
         [PL_DESC_ACCESS_WRITEONLY]  = VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
         [PL_DESC_ACCESS_READWRITE]  = VK_ACCESS_2_SHADER_STORAGE_READ_BIT |

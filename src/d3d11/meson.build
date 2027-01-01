@@ -4,8 +4,13 @@ d3d11_headers_extra = [ # needed internally
   cc.check_header('d3d11_4.h', required: d3d11),
   cc.check_header('dxgi1_6.h', required: d3d11),
 ]
+# Static SPIRV-Cross installs spirv-cross-c.pc without the shared suffix.
+spirv_cross_names = ['spirv-cross-c-shared']
+if get_option('default_library') == 'static'
+  spirv_cross_names = ['spirv-cross-c'] + spirv_cross_names
+endif
 d3d11_deps = [
-  dependency('spirv-cross-c-shared', version: '>=0.29.0', required: d3d11),
+  dependency(spirv_cross_names, version: '>=0.29.0', required: d3d11),
   cc.find_library('version', required: d3d11),
 ]
 

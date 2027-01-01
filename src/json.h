@@ -19,7 +19,11 @@
 
 #include "common.h"
 
+// MSVC emits this inline helper as an external symbol. Its signature
+// differs from mpv's function of the same name in combined archives.
+#define json_skip_whitespace pl_json_skip_whitespace
 #include "../3rdparty/json.h"
+#undef json_skip_whitespace
 
 static inline const char *json_errstr(size_t error)
 {

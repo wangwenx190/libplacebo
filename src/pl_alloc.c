@@ -27,7 +27,7 @@ struct header {
     struct ext *ext;
 
     // Pointer to actual data, for alignment purposes
-    max_align_t data[];
+    pl_max_align_t data[];
 };
 
 // Lazily allocated, to save space for leaf allocations and allocations which

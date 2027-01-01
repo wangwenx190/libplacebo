@@ -31,7 +31,7 @@ static bool supported_fourcc(struct pl_gl *p, EGLint fourcc)
 #endif
 
 #define FMT(_name, bits, ftype, _caps)               \
-    (struct pl_fmt_t) {                              \
+    {                                                \
         .name = _name,                               \
         .type = PL_FMT_##ftype,                      \
         .caps = (enum pl_fmt_caps) (_caps),          \
